@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Liliy ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffebee;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Photo Background Grid */
+        .photo-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            z-index: -1;
+            opacity: 0.4;
+            filter: grayscale(20%) sepia(20%);
+        }
+
+        .photo-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Main Content Box */
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            margin-top: 10vh;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            border: 2px solid #ff4d6d;
+        }
+
+        h1 { color: #c9184a; font-size: 2.5rem; }
+        p { color: #590d22; font-size: 1.2rem; line-height: 1.6; }
+
+        .heart {
+            color: #ff4d6d;
+            font-size: 50px;
+            animation: beat 1s infinite alternate;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #yesBtn:hover { transform: scale(1.1); background-color: #ff758f; }
+
+        /* The moving "No" button trick */
+        #noBtn { background-color: #8a8a8a; color: white; position: relative; }
+
+        #success-message {
+            display: none;
+            color: #c9184a;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="photo-bg">
+        <img src="pic1.jpg" alt="Us">
+        <img src="pic2.jpg" alt="Us">
+        <img src="pic3.jpg" alt="Us">
+        <img src="pic4.jpg" alt="Us">
+    </div>
+
+    <div class="container">
+        <div class="heart">❤️</div>
+        <h1>Hey Liliy...</h1>
+        <p>I was looking through our photos and thinking about how lucky I am to have you by my side.</p>
+        <p><strong>Will you be my Valentine?</strong></p>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">YES!</button>
+            <button id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+
+        <div id="success-message">Yay! I love you, Liliy! 🌹✨</div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.querySelector('.buttons').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+            confetti();
+        }
+
+        // Simple confetti effect
+        function confetti() {
+            for(let i=0; i<50; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '-20px';
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                heart.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(heart);
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes fall {
+            to { transform: translateY(105vh); }
+        }
+    </style>
+</body>
+</html>
